@@ -24,8 +24,8 @@ import { useUsers } from "../../Providers/Users";
 const FormLogin = ({ closeModalLogin, handleChange, openModalRegister }) => {
   const { loginUser } = useUsers();
   const formLoginSchema = yup.object().shape({
-    email: yup.string().required("E-mail required *"),
-    password: yup.string().required("Password required *"),
+    email: yup.string().required("E-mail obrigatório *"),
+    password: yup.string().required("Senha obrigatória *"),
   });
 
   const {
@@ -77,9 +77,9 @@ const FormLogin = ({ closeModalLogin, handleChange, openModalRegister }) => {
           register={register}
           value="password"
           type="password"
-          placeholder="Password"
+          placeholder="Senha"
           error={errors.password?.message}
-          name="Password"
+          name="Senha"
         />
         <div className="forgotPassword">
           <a href="*" alt="Reference">
@@ -87,7 +87,7 @@ const FormLogin = ({ closeModalLogin, handleChange, openModalRegister }) => {
           </a>
         </div>
         <ContainerBtn>
-          <BtnLogin type="submit">LOGIN</BtnLogin>
+          <BtnLogin type="submit">ENTRAR</BtnLogin>
         </ContainerBtn>
       </form>
       <ContainerForgotPass>
