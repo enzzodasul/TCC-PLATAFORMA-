@@ -180,6 +180,14 @@ const Header = (props) => {
                       </Typography>
                     </Button>
                     <Button
+                      onClick={() => handleClickRoute('/casino')}
+                      sx={styleBtns}
+                    >
+                      <Typography textAlign='center' variant='h2'>
+                        Cassino
+                      </Typography>
+                    </Button>
+                    <Button
                       onClick={() => handleClickRoute('/sports')}
                       sx={styleBtns}
                     >
@@ -225,6 +233,14 @@ const Header = (props) => {
                     >
                       <Typography textAlign='center' variant='h2'>
                         Home
+                      </Typography>
+                    </Button>
+                    <Button
+                      onClick={() => handleClickRoute('/casino')}
+                      sx={styleBtns}
+                    >
+                      <Typography textAlign='center' variant='h2'>
+                        Cassino
                       </Typography>
                     </Button>
                     <Button

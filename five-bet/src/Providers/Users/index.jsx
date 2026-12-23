@@ -107,7 +107,7 @@ export const UsersProvider = ({ children }) => {
           JSON.stringify(response.data.uid)
         )
         loadUserInfo()
-        history.push('/dashboard')
+        history.push('/casino')
 
         handleChange(true)
         closeModalLogin()
