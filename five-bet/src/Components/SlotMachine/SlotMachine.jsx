@@ -61,7 +61,12 @@ const SlotMachine = ({
   ]
   const lines = session?.game?.sel || 100
   const totalBet = Number(bet) * lines
+  const currentWallet = session?.wallet ?? 0
+  const insufficientBalance = totalBet > currentWallet
   const winsCount = Array.isArray(lastSpin?.wins) ? lastSpin.wins.length : 0
+  const totalWon = Array.isArray(lastSpin?.wins)
+    ? lastSpin.wins.reduce((sum, w) => sum + (Number(w?.pay) || 0), 0)
+    : 0
 
   const handleSpinClick = () => {
     if (soundOn) playTone(440, 0.1)
@@ -210,9 +215,19 @@ const SlotMachine = ({
         </Box>
 
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-          {lastSpin && (
+          {insufficientBalance && (
             <Chip
-              label={winsCount > 0 ? `🎉 ${winsCount} linha(s) premiada(s)!` : 'Sem premiação neste giro'}
+              label="Saldo insuficiente para esta aposta"
+              sx={{ bgcolor: 'rgba(239,68,68,0.2)', color: '#fca5a5', fontWeight: 'bold' }}
+            />
+          )}
+          {!insufficientBalance && lastSpin && (
+            <Chip
+              label={
+                winsCount > 0
+                  ? `🎉 ${winsCount} linha(s) premiada(s)${totalWon > 0 ? ` (+${totalWon})` : ''}!`
+                  : 'Sem premiação neste giro'
+              }
               sx={{
                 bgcolor: winsCount > 0 ? 'rgba(34,197,94,0.2)' : '#1e293b',
                 color: winsCount > 0 ? '#4ade80' : '#94a3b8',
@@ -224,7 +239,7 @@ const SlotMachine = ({
             variant="contained"
             size="large"
             onClick={handleSpinClick}
-            disabled={spinning}
+            disabled={spinning || insufficientBalance}
             sx={{
               px: 5,
               py: 1.4,

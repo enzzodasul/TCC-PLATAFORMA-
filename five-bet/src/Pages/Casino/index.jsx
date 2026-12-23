@@ -128,7 +128,17 @@ const Casino = () => {
   }
 
   const handleSpin = async () => {
-    if (!activeSession) return
+    if (!activeSession || spinning) return
+    const lines = activeSession?.game?.sel || 100
+    const totalBet = Number(bet) * lines
+    const currentWallet = activeSession?.wallet ?? 0
+    if (totalBet > currentWallet) {
+      toast.warning(`Saldo insuficiente: aposta total (${totalBet}) excede seu saldo (${currentWallet.toFixed(2)}).`, {
+        toastId: 'insufficient-balance',
+        theme: 'colored',
+      })
+      return
+    }
     setSpinning(true)
     try {
       await casinoApi.setSlotBet(activeSession.gid, Number(bet))
@@ -144,6 +154,7 @@ const Casino = () => {
       const status = err?.response?.status
       const detail = err?.response?.data?.what || err?.message || 'Erro desconhecido'
       toast.error(`Erro ao executar giro${status ? ` (HTTP ${status})` : ''}: ${detail}`, {
+        toastId: 'spin-error',
         theme: 'colored',
       })
     } finally {
