@@ -35,6 +35,7 @@ const playTone = (freq, duration = 0.08) => {
 
 const SlotMachine = ({
   session,
+  config,
   bet,
   onBetChange,
   onSpin,
@@ -78,8 +79,8 @@ const SlotMachine = ({
       sx={{
         bgcolor: '#0d111c',
         borderRadius: 4,
-        border: '2px solid #7c3aed',
-        boxShadow: '0 0 40px rgba(124, 58, 237, 0.25)',
+        border: `2px solid ${config?.border || '#7c3aed'}`,
+        boxShadow: `0 0 40px ${config?.border || '#7c3aed'}40`,
         overflow: 'hidden',
       }}
     >

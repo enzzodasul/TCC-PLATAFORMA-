@@ -51,10 +51,11 @@ const GamePage = () => {
       .catch((err) => {
         if (!mounted) return
         const status = err?.response?.status
+        const detail = err?.response?.data?.what || err?.message || 'Erro desconhecido'
         const msg =
           status === 401
-            ? 'Sessão expirada. Faça login novamente.'
-            : err?.response?.data?.what || 'Não foi possível iniciar a sessão deste jogo.'
+            ? 'Sessão expirada ou não autenticada. Faça login novamente.'
+            : `Não foi possível iniciar a sessão (${alias})${status ? ` [HTTP ${status}]` : ''}: ${detail}`
         setError(msg)
       })
       .finally(() => {
@@ -149,6 +150,7 @@ const GamePage = () => {
         {!loading && !error && session && (
           <SlotMachine
             session={session}
+            config={config}
             bet={bet}
             onBetChange={setBet}
             onSpin={handleSpin}

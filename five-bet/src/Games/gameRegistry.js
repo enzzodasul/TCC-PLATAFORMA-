@@ -11,6 +11,18 @@ export const FEATURED_GAMES = {
     border: '#7c3aed',
     featured: true,
   },
+  'AGT/100 Shining Stars': {
+    id: 'AGT/100 Shining Stars',
+    slug: 'agt-100-shining-stars',
+    name: '100 Shining Stars',
+    prov: 'AGT',
+    category: 'Estrelas',
+    tagline: '100 linhas estelares com brilho dourado',
+    stageBg: 'radial-gradient(circle at 50% 20%, #1e3a8a 0%, #172554 45%, #050814 100%)',
+    accent: '#38bdf8',
+    border: '#2563eb',
+    featured: true,
+  },
   'Novomatic/Book of Ra': {
     id: 'Novomatic/Book of Ra',
     slug: 'novomatic-book-of-ra',
