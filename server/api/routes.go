@@ -232,4 +232,9 @@ func SetupRouter(r *gin.Engine) {
 	rc.POST("/jpfund", ApiClubJpfund)
 	rc.POST("/rename", ApiClubRename)
 	rc.POST("/cashin", ApiClubCashin)
+
+	// admin group
+	var radmin = ra.Group("/admin")
+	radmin.GET("/users", ApiAdminUsers)
+	radmin.GET("/history", ApiAdminHistory)
 }
