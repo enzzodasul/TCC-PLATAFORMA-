@@ -18,6 +18,7 @@ import {
 } from '@mui/material'
 import Header from '../../Components/Header'
 import Footer from '../../Components/Footer'
+import GameCover from '../../Components/GameCover'
 import { casinoApi } from '../../Services/casinoApi'
 import { useUsers } from '../../Providers/Users'
 import { toast } from 'react-toastify'
@@ -139,7 +140,9 @@ const Casino = () => {
       }))
       loadUserInfo()
     } catch (err) {
-      toast.error(err?.response?.data?.what || 'Erro ao executar giro.', {
+      const status = err?.response?.status
+      const detail = err?.response?.data?.what || err?.message || 'Erro desconhecido'
+      toast.error(`Erro ao executar giro${status ? ` (HTTP ${status})` : ''}: ${detail}`, {
         theme: 'colored',
       })
     } finally {
@@ -276,31 +279,7 @@ const Casino = () => {
                   },
                 }}
               >
-                <Box
-                  sx={{
-                    height: 120,
-                    background: getCoverGradient(g.name, g.prov),
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    p: 1.5,
-                  }}
-                >
-                  <Chip
-                    label={g.prov || 'SLOT'}
-                    size="small"
-                    sx={{
-                      alignSelf: 'flex-start',
-                      bgcolor: 'rgba(11, 14, 23, 0.7)',
-                      color: '#38bdf8',
-                      fontWeight: 'bold',
-                      fontSize: '0.7rem',
-                    }}
-                  />
-                  <Typography variant="h6" fontWeight="bold" sx={{ color: 'rgba(255,255,255,0.9)', lineHeight: 1.1 }}>
-                    {g.name}
-                  </Typography>
-                </Box>
+                <GameCover name={g.name} prov={g.prov} />
                 <CardContent sx={{ pb: 1 }}>
                   <Typography variant="caption" sx={{ color: '#94a3b8' }}>
                     Grade {g.sx}x{g.sy} • {g.ln ? `${g.ln} linhas` : 'Especial'}
