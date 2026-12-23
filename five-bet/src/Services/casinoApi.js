@@ -3,7 +3,7 @@ import { api } from './api'
 export const casinoApi = {
   listGames: async (include = 'all', sort = true) => {
     const res = await api.get('/game/list', {
-      params: { inc: include, sort },
+      params: { inc: include, exc: 'keno', sort },
     })
     return res.data
   },

@@ -77,7 +77,7 @@ const Casino = () => {
       toast.error('Faça login para iniciar uma sessão de jogo.', { theme: 'colored' })
       return
     }
-    const alias = gameItem.aliases?.[0] || gameItem.name
+    const alias = `${gameItem.prov}/${gameItem.name}`
     try {
       const res = await casinoApi.newGame(1, uid, alias)
       setActiveSession({
