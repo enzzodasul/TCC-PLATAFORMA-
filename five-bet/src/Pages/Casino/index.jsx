@@ -7,6 +7,9 @@ import {
   Chip,
   CircularProgress,
   Container,
+  Dialog,
+  DialogContent,
+  DialogTitle,
   Grid,
   MenuItem,
   Select,
@@ -18,6 +21,25 @@ import Footer from '../../Components/Footer'
 import { casinoApi } from '../../Services/casinoApi'
 import { useUsers } from '../../Providers/Users'
 import { toast } from 'react-toastify'
+
+const PALETTES = [
+  ['#4c1d95', '#1e1b4b'],
+  ['#1e3a8a', '#0f172a'],
+  ['#701a75', '#1e1b4b'],
+  ['#0f766e', '#0f172a'],
+  ['#9d174d', '#1e1b4b'],
+  ['#3730a3', '#090d16'],
+]
+
+const getCoverGradient = (name = '', prov = '') => {
+  const key = `${prov}:${name}`
+  let hash = 0
+  for (let i = 0; i < key.length; i += 1) {
+    hash = (hash * 31 + key.charCodeAt(i)) % 997
+  }
+  const [c1, c2] = PALETTES[Math.abs(hash) % PALETTES.length]
+  return `linear-gradient(135deg, ${c1} 0%, ${c2} 100%)`
+}
 
 const Casino = () => {
   const { userInfo, loadUserInfo } = useUsers()
@@ -43,7 +65,11 @@ const Casino = () => {
       })
       .catch((err) => {
         if (!mounted) return
-        setError(err?.response?.data?.what || 'Faça login para carregar o catálogo de jogos.')
+        const msg =
+          err?.response?.status === 401
+            ? 'Faça login para carregar o catálogo de jogos.'
+            : err?.response?.data?.what || 'Erro ao conectar com o servidor Slotopol.'
+        setError(msg)
       })
       .finally(() => {
         if (mounted) setLoading(false)
@@ -65,15 +91,15 @@ const Casino = () => {
       const matchesSearch =
         !q ||
         (g.name && g.name.toLowerCase().includes(q)) ||
-        (g.prov && g.prov.toLowerCase().includes(q)) ||
-        (g.aliases && g.aliases.some((a) => a.toLowerCase().includes(q)))
+        (g.prov && g.prov.toLowerCase().includes(q))
       return matchesProv && matchesSearch
     })
   }, [games, providerFilter, search])
 
   const handleOpenGame = async (gameItem) => {
+    const token = JSON.parse(localStorage.getItem('@GambleAPI:token') || 'null')
     const uid = JSON.parse(localStorage.getItem('@GambleAPI:userId') || 'null')
-    if (!uid) {
+    if (!token || !uid) {
       toast.error('Faça login para iniciar uma sessão de jogo.', { theme: 'colored' })
       return
     }
@@ -91,9 +117,11 @@ const Casino = () => {
       loadUserInfo()
       toast.success(`Sessão iniciada: ${gameItem.name}`, { theme: 'colored' })
     } catch (err) {
-      toast.error(err?.response?.data?.what || 'Erro ao abrir sessão do jogo.', {
-        theme: 'colored',
-      })
+      const msg =
+        err?.response?.status === 401
+          ? 'Sessão expirada. Faça login novamente.'
+          : err?.response?.data?.what || 'Erro ao abrir sessão do jogo.'
+      toast.error(msg, { theme: 'colored' })
     }
   }
 
@@ -120,73 +148,82 @@ const Casino = () => {
   }
 
   return (
-    <>
+    <Box sx={{ bgcolor: '#0b0e17', color: '#f8fafc', minHeight: '100vh' }}>
       <Header />
-      <Container maxWidth="lg" sx={{ py: 4, minHeight: '75vh' }}>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3, flexWrap: 'wrap', gap: 2 }}>
-          <Typography variant="h4" fontWeight="bold">
-            Cassino — Catálogo Slotopol
-          </Typography>
-          <Chip
-            label={`Saldo Virtual: ${(activeSession?.wallet ?? userInfo?.balance ?? 0).toFixed(2)} créditos`}
-            color="primary"
-            variant="outlined"
-          />
+      <Container maxWidth="lg" sx={{ py: 4 }}>
+        {/* Hero Banner */}
+        <Box
+          sx={{
+            p: { xs: 3, md: 5 },
+            mb: 4,
+            borderRadius: 3,
+            background: 'linear-gradient(120deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%)',
+            border: '1px solid rgba(167, 139, 250, 0.25)',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 2,
+          }}
+        >
+          <Box>
+            <Chip
+              label="MOTOR SLOTOPOL • AMBIENTE ACADÊMICO"
+              size="small"
+              sx={{ mb: 1.5, bgcolor: 'rgba(0, 229, 255, 0.15)', color: '#00e5ff', fontWeight: 'bold' }}
+            />
+            <Typography variant="h4" fontWeight="bold" sx={{ mb: 1 }}>
+              Cassino Online — Vitrine de Jogos
+            </Typography>
+            <Typography variant="body1" sx={{ color: '#cbd5e1', maxWidth: 580 }}>
+              Explore {games.length || 'os'} jogos reais integrados ao motor matemático Slotopol com créditos virtuais.
+            </Typography>
+          </Box>
+          <Box sx={{ textAlign: { xs: 'left', md: 'right' } }}>
+            <Typography variant="caption" sx={{ color: '#94a3b8', display: 'block' }}>
+              CARTEIRA VIRTUAL
+            </Typography>
+            <Typography variant="h5" fontWeight="bold" sx={{ color: '#38bdf8' }}>
+              {(activeSession?.wallet ?? userInfo?.balance ?? 0).toFixed(2)} créditos
+            </Typography>
+          </Box>
         </Box>
 
-        {activeSession && (
-          <Card sx={{ mb: 4, bgcolor: 'background.paper', border: '1px solid #2e3440' }}>
-            <CardContent>
-              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-                <Typography variant="h6">
-                  {activeSession.name} ({activeSession.prov}) — Sessão #{activeSession.gid}
-                </Typography>
-                <Button size="small" variant="outlined" onClick={() => setActiveSession(null)}>
-                  Fechar Jogo
-                </Button>
-              </Box>
-              <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', mb: 2, flexWrap: 'wrap' }}>
-                <TextField
-                  label="Aposta (créditos)"
-                  type="number"
-                  size="small"
-                  value={bet}
-                  onChange={(e) => setBet(Math.max(1, Number(e.target.value)))}
-                  sx={{ width: 160 }}
-                />
-                <Button variant="contained" onClick={handleSpin} disabled={spinning}>
-                  {spinning ? 'Girando...' : 'Girar (Spin)'}
-                </Button>
-              </Box>
-              {lastSpin && (
-                <Box sx={{ mt: 2, p: 2, bgcolor: '#141821', borderRadius: 1 }}>
-                  <Typography variant="body2">
-                    SID: {lastSpin.sid} | Saldo Atualizado: {lastSpin.wallet?.toFixed?.(2) ?? lastSpin.wallet}
-                  </Typography>
-                  {lastSpin.wins && (
-                    <Typography variant="body2" color="success.main">
-                      Premiações: {JSON.stringify(lastSpin.wins)}
-                    </Typography>
-                  )}
-                </Box>
-              )}
-            </CardContent>
-          </Card>
-        )}
-
-        <Box sx={{ display: 'flex', gap: 2, mb: 3, flexWrap: 'wrap' }}>
+        {/* Search and Provider Filters */}
+        <Box
+          sx={{
+            display: 'flex',
+            gap: 2,
+            mb: 4,
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            bgcolor: '#131826',
+            p: 2,
+            borderRadius: 2,
+            border: '1px solid #1e293b',
+          }}
+        >
           <TextField
-            label="Buscar jogo ou provedor"
+            placeholder="Buscar jogo ou provedor..."
             size="small"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            sx={{ minWidth: 260 }}
+            sx={{
+              minWidth: 260,
+              flex: 1,
+              input: { color: '#f8fafc' },
+              fieldset: { borderColor: '#334155' },
+            }}
           />
           <Select
             size="small"
             value={providerFilter}
             onChange={(e) => setProviderFilter(e.target.value)}
-            sx={{ minWidth: 180 }}
+            sx={{
+              minWidth: 200,
+              color: '#f8fafc',
+              fieldset: { borderColor: '#334155' },
+            }}
           >
             {providers.map((p) => (
               <MenuItem key={p} value={p}>
@@ -194,41 +231,93 @@ const Casino = () => {
               </MenuItem>
             ))}
           </Select>
+          <Chip
+            label={`${filteredGames.length} jogos`}
+            sx={{ bgcolor: '#1e293b', color: '#e2e8f0' }}
+          />
         </Box>
 
         {loading && (
-          <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
-            <CircularProgress />
+          <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
+            <CircularProgress sx={{ color: '#7c3aed' }} />
           </Box>
         )}
 
         {!loading && error && (
-          <Typography color="warning.main" sx={{ py: 3 }}>
-            {error}
-          </Typography>
+          <Box sx={{ p: 4, bgcolor: '#131826', borderRadius: 2, border: '1px solid #ef4444' }}>
+            <Typography color="#fca5a5">{error}</Typography>
+          </Box>
         )}
 
         {!loading && !error && filteredGames.length === 0 && (
-          <Typography color="text.secondary" sx={{ py: 3 }}>
+          <Typography sx={{ color: '#94a3b8', py: 4, textAlign: 'center' }}>
             Nenhum jogo encontrado para os filtros selecionados.
           </Typography>
         )}
 
-        <Grid container spacing={2}>
+        <Grid container spacing={2.5}>
           {filteredGames.slice(0, 60).map((g, idx) => (
             <Grid item xs={12} sm={6} md={4} lg={3} key={`${g.prov}-${g.name}-${idx}`}>
-              <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                <CardContent>
-                  <Chip label={g.prov || 'slot'} size="small" sx={{ mb: 1 }} />
-                  <Typography variant="subtitle1" fontWeight="bold">
+              <Card
+                sx={{
+                  height: '100%',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  bgcolor: '#131826',
+                  color: '#f8fafc',
+                  border: '1px solid #1e293b',
+                  borderRadius: 2.5,
+                  overflow: 'hidden',
+                  transition: 'transform 0.2s ease, border-color 0.2s ease',
+                  '&:hover': {
+                    transform: 'translateY(-4px)',
+                    borderColor: '#7c3aed',
+                  },
+                }}
+              >
+                <Box
+                  sx={{
+                    height: 120,
+                    background: getCoverGradient(g.name, g.prov),
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    p: 1.5,
+                  }}
+                >
+                  <Chip
+                    label={g.prov || 'SLOT'}
+                    size="small"
+                    sx={{
+                      alignSelf: 'flex-start',
+                      bgcolor: 'rgba(11, 14, 23, 0.7)',
+                      color: '#38bdf8',
+                      fontWeight: 'bold',
+                      fontSize: '0.7rem',
+                    }}
+                  />
+                  <Typography variant="h6" fontWeight="bold" sx={{ color: 'rgba(255,255,255,0.9)', lineHeight: 1.1 }}>
                     {g.name}
                   </Typography>
-                  <Typography variant="caption" color="text.secondary">
-                    {g.sx}x{g.sy} | {g.ln ? `${g.ln} linhas` : 'Keno / Especial'}
+                </Box>
+                <CardContent sx={{ pb: 1 }}>
+                  <Typography variant="caption" sx={{ color: '#94a3b8' }}>
+                    Grade {g.sx}x{g.sy} • {g.ln ? `${g.ln} linhas` : 'Especial'}
                   </Typography>
                 </CardContent>
                 <Box sx={{ p: 2, pt: 0 }}>
-                  <Button fullWidth variant="contained" size="small" onClick={() => handleOpenGame(g)}>
+                  <Button
+                    fullWidth
+                    variant="contained"
+                    onClick={() => handleOpenGame(g)}
+                    sx={{
+                      bgcolor: '#7c3aed',
+                      '&:hover': { bgcolor: '#6d28d9' },
+                      fontWeight: 'bold',
+                      textTransform: 'none',
+                    }}
+                  >
                     Jogar
                   </Button>
                 </Box>
@@ -237,8 +326,76 @@ const Casino = () => {
           ))}
         </Grid>
       </Container>
+
+      {/* Game Session Modal */}
+      <Dialog
+        open={Boolean(activeSession)}
+        onClose={() => setActiveSession(null)}
+        maxWidth="sm"
+        fullWidth
+        PaperProps={{
+          sx: { bgcolor: '#131826', color: '#f8fafc', border: '1px solid #334155', borderRadius: 3 },
+        }}
+      >
+        <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Box>
+            <Typography variant="h6" fontWeight="bold">
+              {activeSession?.name}
+            </Typography>
+            <Typography variant="caption" sx={{ color: '#94a3b8' }}>
+              {activeSession?.prov} • Sessão #{activeSession?.gid}
+            </Typography>
+          </Box>
+          <Button size="small" variant="outlined" color="inherit" onClick={() => setActiveSession(null)}>
+            Sair
+          </Button>
+        </DialogTitle>
+        <DialogContent>
+          <Box sx={{ mb: 3, p: 2, bgcolor: '#0b0e17', borderRadius: 2 }}>
+            <Typography variant="caption" sx={{ color: '#94a3b8' }}>
+              SALDO VIRTUAL ATUAL
+            </Typography>
+            <Typography variant="h5" fontWeight="bold" sx={{ color: '#38bdf8' }}>
+              {(activeSession?.wallet ?? 0).toFixed(2)} créditos
+            </Typography>
+          </Box>
+
+          <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', mb: 2 }}>
+            <TextField
+              label="Aposta (créditos)"
+              type="number"
+              size="small"
+              value={bet}
+              onChange={(e) => setBet(Math.max(1, Number(e.target.value)))}
+              sx={{ width: 160, input: { color: '#f8fafc' }, label: { color: '#94a3b8' }, fieldset: { borderColor: '#334155' } }}
+            />
+            <Button
+              variant="contained"
+              onClick={handleSpin}
+              disabled={spinning}
+              sx={{ bgcolor: '#7c3aed', '&:hover': { bgcolor: '#6d28d9' }, fontWeight: 'bold', px: 4 }}
+            >
+              {spinning ? 'Girando...' : 'Girar (Spin)'}
+            </Button>
+          </Box>
+
+          {lastSpin && (
+            <Box sx={{ mt: 2, p: 2, bgcolor: '#0b0e17', borderRadius: 2, border: '1px solid #1e293b' }}>
+              <Typography variant="body2" sx={{ color: '#e2e8f0' }}>
+                Saldo após giro: <strong>{lastSpin.wallet?.toFixed?.(2) ?? lastSpin.wallet}</strong> créditos
+              </Typography>
+              {lastSpin.wins && (
+                <Typography variant="body2" sx={{ color: '#4ade80', mt: 0.5 }}>
+                  Premiações: {JSON.stringify(lastSpin.wins)}
+                </Typography>
+              )}
+            </Box>
+          )}
+        </DialogContent>
+      </Dialog>
+
       <Footer />
-    </>
+    </Box>
   )
 }
 
