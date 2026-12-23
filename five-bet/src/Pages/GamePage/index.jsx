@@ -3,6 +3,7 @@ import { useHistory, useParams } from 'react-router-dom'
 import { Box, Button, Chip, CircularProgress, Container, Typography } from '@mui/material'
 import Header from '../../Components/Header'
 import SlotMachine from '../../Components/SlotMachine/SlotMachine'
+import GoldenTigerGame from '../../Games/titles/golden-tiger/GoldenTigerGame'
 import { casinoApi } from '../../Services/casinoApi'
 import { getGameConfig } from '../../Games/gameRegistry'
 import { useUsers } from '../../Providers/Users'
@@ -22,7 +23,13 @@ const GamePage = () => {
   const [spinning, setSpinning] = useState(false)
   const [lastSpin, setLastSpin] = useState(null)
 
+  const isGoldenTiger = alias === 'FiveBet/Golden Tiger'
+
   useEffect(() => {
+    if (isGoldenTiger) {
+      setLoading(false)
+      return undefined
+    }
     let mounted = true
     const token = JSON.parse(localStorage.getItem('@GambleAPI:token') || 'null')
     const uid = JSON.parse(localStorage.getItem('@GambleAPI:userId') || 'null')
@@ -147,7 +154,11 @@ const GamePage = () => {
           </Box>
         )}
 
-        {!loading && !error && session && (
+        {!loading && !error && isGoldenTiger && (
+          <GoldenTigerGame onBack={() => history.push('/casino')} />
+        )}
+
+        {!loading && !error && !isGoldenTiger && session && (
           <SlotMachine
             session={session}
             config={config}
