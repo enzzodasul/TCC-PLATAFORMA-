@@ -237,4 +237,8 @@ func SetupRouter(r *gin.Engine) {
 	var radmin = ra.Group("/admin")
 	radmin.GET("/users", ApiAdminUsers)
 	radmin.GET("/history", ApiAdminHistory)
+
+	// fivebet original games
+	var rfb = ra.Group("/fivebet")
+	rfb.POST("/goldentiger/spin", ApiGoldenTigerSpin)
 }
