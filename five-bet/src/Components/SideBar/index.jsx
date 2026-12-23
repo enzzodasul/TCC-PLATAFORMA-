@@ -45,25 +45,23 @@ const SideBar = () => {
       <div className='cardMeio'>
         <Avatar src={money} sx={{ width: 86, height: 86 }}></Avatar>
         <h4>{formatCurrency(person.balance)}</h4>
-        <span>Available Balance</span>
+        <span>Saldo Virtual</span>
         <Button
           className='button'
-          onClick={() => {
-            handleClick()
-          }}
+          onClick={() => history.push('/casino')}
         >
-          Deposit/Withdraw
+          Ir ao Cassino
         </Button>
       </div>
 
       <div className='cardFim'>
         <Avatar src={help} sx={{ width: 86, height: 86 }}></Avatar>
-        <h3>Need Help?</h3>
+        <h3>Precisa de Ajuda?</h3>
         <span className='help'>
-          Have questions? Our experts are here to help!
+          Dúvidas sobre a plataforma? Fale com o suporte acadêmico!
         </span>
         <Button className='button' onClick={() => handlClick()}>
-          Start Now
+          Falar Agora
         </Button>
       </div>
     </Container>

@@ -176,7 +176,7 @@ const Header = (props) => {
                       sx={styleBtns}
                     >
                       <Typography textAlign='center' variant='h2'>
-                        Home
+                        Início
                       </Typography>
                     </Button>
                     <Button
@@ -232,7 +232,7 @@ const Header = (props) => {
                       sx={styleBtns}
                     >
                       <Typography textAlign='center' variant='h2'>
-                        Home
+                        Início
                       </Typography>
                     </Button>
                     <Button
@@ -256,7 +256,7 @@ const Header = (props) => {
                       sx={styleBtns}
                     >
                       <Typography textAlign='center' variant='h2'>
-                        Dashboard
+                        Painel
                       </Typography>
                     </Button>
 
