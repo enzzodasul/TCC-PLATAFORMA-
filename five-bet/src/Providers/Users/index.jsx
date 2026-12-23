@@ -201,6 +201,7 @@ export const UsersProvider = ({ children }) => {
         userToken,
         registerUser,
         loginUser,
+        loadUserInfo,
         afiliatesList,
         affiliateBalance,
         userInfo,
