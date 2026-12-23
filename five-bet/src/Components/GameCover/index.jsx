@@ -1,5 +1,6 @@
 import React from 'react'
 import { Box, Chip, Typography } from '@mui/material'
+import { TIGER_COVER_SVG } from '../../Games/titles/golden-tiger/assets/symbols'
 
 const THEMES = [
   { bg: 'linear-gradient(135deg, #4c1d95 0%, #1e1b4b 100%)', accent: '#c084fc', icon: '777' },
@@ -19,6 +20,50 @@ const hashKey = (str) => {
 }
 
 const GameCover = ({ name = '', prov = '' }) => {
+  if (prov === 'FiveBet' && name === 'Golden Tiger') {
+    return (
+      <Box
+        sx={{
+          position: 'relative',
+          height: 150,
+          backgroundImage: `url("${TIGER_COVER_SVG}")`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          p: 2,
+          overflow: 'hidden',
+        }}
+      >
+        <Chip
+          label="ORIGINAL • PIXIJS"
+          size="small"
+          sx={{
+            alignSelf: 'flex-start',
+            bgcolor: 'rgba(20, 4, 4, 0.85)',
+            color: '#fde047',
+            fontWeight: 'bold',
+            fontSize: '0.7rem',
+            border: '1px solid #fbbf24',
+          }}
+        />
+        <Typography
+          variant="h6"
+          fontWeight="bold"
+          sx={{
+            color: '#fef08a',
+            lineHeight: 1.15,
+            textShadow: '0 2px 10px rgba(0,0,0,0.9)',
+            fontFamily: 'Georgia, serif',
+          }}
+        >
+          Golden Tiger
+        </Typography>
+      </Box>
+    )
+  }
+
   const theme = THEMES[hashKey(`${prov}:${name}`) % THEMES.length]
 
   return (
