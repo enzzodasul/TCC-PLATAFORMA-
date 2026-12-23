@@ -13,171 +13,113 @@ export const UsersProvider = ({ children }) => {
   const userId = JSON.parse(localStorage.getItem('@GambleAPI:userId'))
   const [userInfo, setUserInfo] = useState({})
   const { chooseTab } = React.useContext(DashboardContext)
-  const [imagem, setImagem] = useState(
-    api
-      .get(`/users/${userId}`)
-      .then((res) => setImagem(res.data.profilePic))
-      .catch((err) => console.log(err))
-  )
+  const [imagem, setImagem] = useState('')
 
   const getProfilePic = () => {
-    if (userToken) {
-      api
-        .get(`/users/${userId}`)
-        .then((res) => setImagem(res.data.profilePic))
-        .catch((err) => console.log(err))
-    }
+    // Slotopol does not store profile pictures; keep safe fallback
   }
 
   useEffect(() => {
-    getProfilePic()
+    loadUserInfo()
   }, [])
 
   const history = useHistory()
 
   const loadUsersList = () => {
-    api
-      .get('/users')
-      .then((res) => setUsersList(res.data))
-      .catch((err) => console.log(err))
+    // User list is restricted in Slotopol; no-op for regular users
   }
 
   const loadUserInfo = () => {
-    if (userToken) {
+    const token = JSON.parse(localStorage.getItem('@GambleAPI:token'))
+    const uid = JSON.parse(localStorage.getItem('@GambleAPI:userId'))
+    if (token && uid) {
       api
-        .get(`/users/${userId}`)
-        .then((res) => setUserInfo(res.data))
-        .catch((err) => console.log(err))
-    }
-  }
-
-  const addBalance = (userId, balance) => {
-    const newBalance = userInfo.balance + balance
-    const data = { balance: newBalance }
-
-    api
-      .patch(`/users/${userId}`, data, {
-        headers: {
-          Authorization: `Bearer ${userToken}`,
-        },
-      })
-      .then((_) => {
-        setUserInfo({ ...userInfo, balance: newBalance })
-        toast.success(`${balance}$ added to your account!`, {
-          theme: 'colored',
-        })
-      })
-      .catch((err) => console.log(err))
-  }
-
-  const subBalance = (userId, balance) => {
-    const newBalance = userInfo.balance - balance
-    const data = { balance: newBalance }
-
-    if (userInfo.balance < balance) {
-      toast.error('Insufficient balance!', {
-        theme: 'colored',
-      })
-    } else if (userInfo.balance >= balance) {
-      api
-        .patch(`/users/${userId}`, data, {
-          headers: {
-            Authorization: `Bearer ${userToken}`,
-          },
-        })
-        .then((_) => {
-          setUserInfo({ ...userInfo, balance: newBalance })
-          toast.error(`${balance} removed from your account.`, {
-            theme: 'colored',
+        .post('/prop/get', { cid: 1, uid })
+        .then((res) => {
+          setUserInfo({
+            id: uid,
+            balance: res.data?.wallet ?? 0,
+            ...res.data,
           })
         })
         .catch((err) => console.log(err))
     }
+  }
+
+  const addBalance = () => {
+    toast.info('Créditos virtuais são gerenciados exclusivamente pelo servidor.', {
+      theme: 'colored',
+    })
+  }
+
+  const subBalance = () => {
+    toast.info('Débitos são processados exclusivamente pelo motor de jogos no servidor.', {
+      theme: 'colored',
+    })
   }
 
   const registerUser = (
     data,
     referral,
     closeModalRegister,
-    openModalLogin,
-    setReferralCode
+    openModalLogin
   ) => {
-    const users = usersList
-
-    const findReferredbyCode = users.find(
-      ({ myAffiliateCode }) => myAffiliateCode === data.referredByCode
-    )
-
-    const register = () => {
-      api
-        .post('/register', data)
-        .then((response) => {
-          console.log(response.data)
-          toast.success('Register successfully done!', {
-            theme: 'colored',
-          })
-          closeModalRegister()
-          openModalLogin()
-        })
-        .catch((error) => {
-          console.log(error)
-          toast.error('Registration failed. try again!', {
-            theme: 'colored',
-          })
-        })
+    const payload = {
+      email: data.email,
+      secret: data.password,
+      name: data.name || data.email.split('@')[0],
     }
-
-    referral
-      ? findReferredbyCode === undefined
-        ? setReferralCode(false)
-        : api
-            .post('/register', data)
-            .then((response) => {
-              console.log(response.data)
-              toast.success('Register successfully done!', {
-                theme: 'colored',
-              })
-              closeModalRegister()
-              openModalLogin()
-              afiliateUser(response.data)
-            })
-            .catch((error) => {
-              console.log(error)
-              toast.error('Registration failed. try again!', {
-                theme: 'colored',
-              })
-            })
-      : register()
+    api
+      .post('/signup', payload)
+      .then(() => {
+        toast.success('Cadastro realizado com sucesso!', {
+          theme: 'colored',
+        })
+        closeModalRegister()
+        openModalLogin()
+      })
+      .catch((error) => {
+        console.log(error)
+        toast.error('Falha no cadastro. Verifique os dados e tente novamente.', {
+          theme: 'colored',
+        })
+      })
   }
 
   const loginUser = (data, handleChange, closeModalLogin) => {
+    const payload = {
+      email: data.email,
+      secret: data.password,
+    }
     api
-      .post('/login', data)
+      .post('/signin', payload)
       .then((response) => {
-        setUserInfo(response.data.user)
         localStorage.setItem(
           '@GambleAPI:token',
-          JSON.stringify(response.data.accessToken)
+          JSON.stringify(response.data.access)
+        )
+        localStorage.setItem(
+          '@GambleAPI:refresh',
+          JSON.stringify(response.data.refresh)
         )
         localStorage.setItem(
           '@GambleAPI:userId',
-          JSON.stringify(response.data.user.id)
+          JSON.stringify(response.data.uid)
         )
+        loadUserInfo()
         history.push('/dashboard')
 
         handleChange(true)
         closeModalLogin()
         chooseTab('RecentActivity')
 
-        toast.success('Login successfully done!', {
+        toast.success('Login realizado com sucesso!', {
           theme: 'colored',
         })
-        console.log(userInfo)
       })
-
       .catch((error) => {
         console.log(error)
-        toast.success('Login successfully done!', {
+        toast.error('Credenciais inválidas. Tente novamente.', {
           theme: 'colored',
         })
       })
