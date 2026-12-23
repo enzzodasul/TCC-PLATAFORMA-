@@ -455,7 +455,22 @@ const Header = (props) => {
                             variant='text'
                             sx={{ marginLeft: '10px' }}
                           >
-                            Home
+                            Início
+                          </Typography>
+                        </MenuItem>
+                        <MenuItem
+                          onClick={() => {
+                            handleClose()
+                            handleClickRoute('/casino')
+                          }}
+                          sx={styleBtnsProfile}
+                        >
+                          <Typography
+                            textAlign='center'
+                            variant='text'
+                            sx={{ marginLeft: '10px' }}
+                          >
+                            Cassino
                           </Typography>
                         </MenuItem>
                         <MenuItem
