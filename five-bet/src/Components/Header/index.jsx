@@ -444,6 +444,28 @@ const Header = (props) => {
                       <Container sx={{ padding: '10px 0px' }}>
                         <MenuItem
                           onClick={() => {
+                            setOpenNoUser(false)
+                            handleClickRoute('/')
+                          }}
+                          sx={styleBtnsProfile}
+                        >
+                          <Typography textAlign='center' variant='text'>
+                            Início
+                          </Typography>
+                        </MenuItem>
+                        <MenuItem
+                          onClick={() => {
+                            setOpenNoUser(false)
+                            handleClickRoute('/casino')
+                          }}
+                          sx={styleBtnsProfile}
+                        >
+                          <Typography textAlign='center' variant='text'>
+                            Cassino
+                          </Typography>
+                        </MenuItem>
+                        <MenuItem
+                          onClick={() => {
                             handleClose()
                             handleClickRoute('/')
                           }}
@@ -622,6 +644,35 @@ const Header = (props) => {
                       onClose={() => setOpenUser(false)}
                     >
                       <Container sx={{ padding: '10px 20px' }}>
+                        <MenuItem
+                          onClick={() => {
+                            handleClose()
+                            handleClickRoute('/')
+                          }}
+                        >
+                          <House size={32} />
+                          <Typography
+                            textAlign='center'
+                            variant='text'
+                            sx={{ marginLeft: '10px' }}
+                          >
+                            Início
+                          </Typography>
+                        </MenuItem>
+                        <MenuItem
+                          onClick={() => {
+                            handleClose()
+                            handleClickRoute('/casino')
+                          }}
+                        >
+                          <Typography
+                            textAlign='center'
+                            variant='text'
+                            sx={{ marginLeft: '42px' }}
+                          >
+                            Cassino
+                          </Typography>
+                        </MenuItem>
                         {/* <MenuItem
                           onClick={() => {
                             handleClose();
