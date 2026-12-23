@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
+import { useHistory } from 'react-router-dom'
 import {
   Box,
   Button,
@@ -44,7 +45,8 @@ const getCoverGradient = (name = '', prov = '') => {
 }
 
 const Casino = () => {
-  const { userInfo, loadUserInfo } = useUsers()
+  const history = useHistory()
+  const { userInfo } = useUsers()
   const [games, setGames] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -98,33 +100,9 @@ const Casino = () => {
     })
   }, [games, providerFilter, search])
 
-  const handleOpenGame = async (gameItem) => {
-    const token = JSON.parse(localStorage.getItem('@GambleAPI:token') || 'null')
-    const uid = JSON.parse(localStorage.getItem('@GambleAPI:userId') || 'null')
-    if (!token || !uid) {
-      toast.error('Faça login para iniciar uma sessão de jogo.', { theme: 'colored' })
-      return
-    }
+  const handleOpenGame = (gameItem) => {
     const alias = `${gameItem.prov}/${gameItem.name}`
-    try {
-      const res = await casinoApi.newGame(1, uid, alias)
-      setActiveSession({
-        gid: res.gid,
-        name: gameItem.name,
-        prov: gameItem.prov,
-        game: res.game,
-        wallet: res.wallet,
-      })
-      setLastSpin(null)
-      loadUserInfo()
-      toast.success(`Sessão iniciada: ${gameItem.name}`, { theme: 'colored' })
-    } catch (err) {
-      const msg =
-        err?.response?.status === 401
-          ? 'Sessão expirada. Faça login novamente.'
-          : err?.response?.data?.what || 'Erro ao abrir sessão do jogo.'
-      toast.error(msg, { theme: 'colored' })
-    }
+    history.push(`/casino/game/${encodeURIComponent(alias)}`)
   }
 
   const handleSpin = async () => {

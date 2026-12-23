@@ -1,0 +1,80 @@
+export const FEATURED_GAMES = {
+  'AGT/100 Jokers': {
+    id: 'AGT/100 Jokers',
+    slug: 'agt-100-jokers',
+    name: '100 Jokers',
+    prov: 'AGT',
+    category: 'Clássico',
+    tagline: 'Clássico de 100 linhas com símbolos reais',
+    stageBg: 'radial-gradient(circle at 50% 20%, #4c1d95 0%, #1e1b4b 45%, #090d16 100%)',
+    accent: '#fde047',
+    border: '#7c3aed',
+    featured: true,
+  },
+  'Novomatic/Book of Ra': {
+    id: 'Novomatic/Book of Ra',
+    slug: 'novomatic-book-of-ra',
+    name: 'Book of Ra',
+    prov: 'Novomatic',
+    category: 'Egito',
+    tagline: 'Templo dourado e relíquias antigas',
+    stageBg: 'radial-gradient(circle at 50% 20%, #92400e 0%, #451a03 45%, #0c0a09 100%)',
+    accent: '#fbbf24',
+    border: '#d97706',
+    featured: true,
+  },
+  "NetEnt/Gonzo's Quest": {
+    id: "NetEnt/Gonzo's Quest",
+    slug: 'netent-gonzos-quest',
+    name: "Gonzo's Quest",
+    prov: 'NetEnt',
+    category: 'Aventura',
+    tagline: 'Expedição pela selva e templos de pedra',
+    stageBg: 'radial-gradient(circle at 50% 20%, #065f46 0%, #064e3b 45%, #051310 100%)',
+    accent: '#34d399',
+    border: '#10b981',
+    featured: true,
+  },
+  'Playtech/Great Blue': {
+    id: 'Playtech/Great Blue',
+    slug: 'playtech-great-blue',
+    name: 'Great Blue',
+    prov: 'Playtech',
+    category: 'Oceano',
+    tagline: 'Profundezas do oceano e tesouros submersos',
+    stageBg: 'radial-gradient(circle at 50% 20%, #0369a1 0%, #0c4a6e 45%, #040d1a 100%)',
+    accent: '#38bdf8',
+    border: '#0284c7',
+    featured: true,
+  },
+  "Play'n GO/Fire Joker": {
+    id: "Play'n GO/Fire Joker",
+    slug: 'playngo-fire-joker',
+    name: 'Fire Joker',
+    prov: "Play'n GO",
+    category: 'Fogo',
+    tagline: 'Chamas intensas e ritmo acelerado',
+    stageBg: 'radial-gradient(circle at 50% 20%, #991b1b 0%, #450a0a 45%, #0d0505 100%)',
+    accent: '#fb923c',
+    border: '#ef4444',
+    featured: true,
+  },
+}
+
+export const getGameConfig = (alias) => {
+  if (FEATURED_GAMES[alias]) return FEATURED_GAMES[alias]
+  const [prov = 'Slot', ...rest] = (alias || '').split('/')
+  const name = rest.join('/') || alias
+  return {
+    id: alias,
+    slug: encodeURIComponent(alias),
+    name,
+    prov,
+    category: 'Slot',
+    tagline: 'Sessão conectada ao motor Slotopol',
+    stageBg: 'radial-gradient(circle at 50% 20%, #1e293b 0%, #0f172a 55%, #050811 100%)',
+    accent: '#38bdf8',
+    border: '#334155',
+    featured: false,
+  }
+}
