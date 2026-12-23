@@ -19,6 +19,7 @@ import {
 import Header from '../../Components/Header'
 import Footer from '../../Components/Footer'
 import GameCover from '../../Components/GameCover'
+import SlotMachine from '../../Components/SlotMachine/SlotMachine'
 import { casinoApi } from '../../Services/casinoApi'
 import { useUsers } from '../../Providers/Users'
 import { toast } from 'react-toastify'
@@ -191,6 +192,20 @@ const Casino = () => {
             </Typography>
           </Box>
         </Box>
+
+        {activeSession && (
+          <Box sx={{ mb: 4 }}>
+            <SlotMachine
+              session={activeSession}
+              bet={bet}
+              onBetChange={setBet}
+              onSpin={handleSpin}
+              spinning={spinning}
+              lastSpin={lastSpin}
+              onClose={() => setActiveSession(null)}
+            />
+          </Box>
+        )}
 
         {/* Search and Provider Filters */}
         <Box
