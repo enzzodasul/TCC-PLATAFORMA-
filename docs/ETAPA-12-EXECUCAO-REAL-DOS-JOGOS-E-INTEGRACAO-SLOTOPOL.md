@@ -34,6 +34,7 @@ Quando o usuário acessava `/casino/game/AGT%2F100%20Shining%20Stars` sem token 
 - `go test -count=1 ./util/... ./parmath/... ./api/...`: **Passou** (`util` 0.298s, `parmath` 0.237s, `api` 1.241s).
 - `CI=false npm run build`: **Passou** (`394.24 kB` gzip).
 
-## 5. Commits Publicados
-- `6bf2b55` — `feat(stage-12): add AGT/100 Shining Stars theme, cabinet styling, and detailed session errors`
-- Commit deste relatório publicado em sequência na branch `main`.
+## 6. Correção Crítica (`loadUserInfo is not a function`)
+- **Causa raiz:** A função `loadUserInfo` existia em `five-bet/src/Providers/Users/index.jsx`, mas não estava incluída no objeto `value` do `<UsersContext.Provider>`. Ao ser desestruturada em `GamePage/index.jsx` (`const { loadUserInfo } = useUsers()`), retornava `undefined`, causando `TypeError: loadUserInfo is not a function` logo após `POST /game/new`.
+- **Correção:** Adicionada `loadUserInfo` ao `value` exportado por `UsersContext.Provider` (commit `1a52c6f`).
+- **Build:** `CI=false npm run build` passou (`394.25 kB` gzip).
