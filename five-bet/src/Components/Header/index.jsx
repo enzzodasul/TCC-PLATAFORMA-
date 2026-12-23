@@ -444,7 +444,7 @@ const Header = (props) => {
                       <Container sx={{ padding: '10px 0px' }}>
                         <MenuItem
                           onClick={() => {
-                            setOpenNoUser(false)
+                            handleClose()
                             handleClickRoute('/')
                           }}
                           sx={styleBtnsProfile}
@@ -455,7 +455,7 @@ const Header = (props) => {
                         </MenuItem>
                         <MenuItem
                           onClick={() => {
-                            setOpenNoUser(false)
+                            handleClose()
                             handleClickRoute('/casino')
                           }}
                           sx={styleBtnsProfile}
