@@ -24,8 +24,15 @@ Quando o usuário acessava `/casino/game/AGT%2F100%20Shining%20Stars` sem token 
 
 ## 4. Testes Realizados
 - `POST /game/new` nos 6 jogos listados: **Passou** (`200 OK` em todos).
-- `go test -count=1 ./util/... ./parmath/... ./api/...`: **Passou** (`util` 0.287s, `parmath` 0.242s, `api` 1.187s).
-- `CI=false npm run build`: **Passou** (`394.02 kB` gzip).
+- `POST /slot/spin` real nos 6 jogos (com atualização atômica de saldo no servidor):
+  - `AGT/100 Jokers` (`gid=52`): `1256 -> 1156` (`wins=0`)
+  - `AGT/100 Shining Stars` (`gid=53`): `1156 -> 1056` (`wins=0`)
+  - `Novomatic/Book of Ra` (`gid=54`): `1056 -> 1047` (`wins=0`)
+  - `NetEnt/Gonzo's Quest` (`gid=55`): `1047 -> 1027` (`wins=0`)
+  - `Playtech/Great Blue` (`gid=56`): `1027 -> 1060` (**`wins=3`**)
+  - `Play'n GO/Fire Joker` (`gid=57`): `1060 -> 1055` (`wins=0`)
+- `go test -count=1 ./util/... ./parmath/... ./api/...`: **Passou** (`util` 0.298s, `parmath` 0.237s, `api` 1.241s).
+- `CI=false npm run build`: **Passou** (`394.24 kB` gzip).
 
 ## 5. Commits Publicados
 - `6bf2b55` — `feat(stage-12): add AGT/100 Shining Stars theme, cabinet styling, and detailed session errors`

@@ -77,7 +77,8 @@ const SlotMachine = ({
   return (
     <Box
       sx={{
-        bgcolor: '#0d111c',
+        background: config?.cabinetBg || '#0d111c',
+        fontFamily: config?.fontFamily || 'inherit',
         borderRadius: 4,
         border: `2px solid ${config?.border || '#7c3aed'}`,
         boxShadow: `0 0 40px ${config?.border || '#7c3aed'}40`,

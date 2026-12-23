@@ -9,6 +9,9 @@ export const FEATURED_GAMES = {
     stageBg: 'radial-gradient(circle at 50% 20%, #4c1d95 0%, #1e1b4b 45%, #090d16 100%)',
     accent: '#fde047',
     border: '#7c3aed',
+    fontFamily: '"Georgia", serif',
+    cabinetBg: 'linear-gradient(180deg, #1e1b4b 0%, #090d16 100%)',
+    symbolTheme: 'classic',
     featured: true,
   },
   'AGT/100 Shining Stars': {
@@ -21,6 +24,9 @@ export const FEATURED_GAMES = {
     stageBg: 'radial-gradient(circle at 50% 20%, #1e3a8a 0%, #172554 45%, #050814 100%)',
     accent: '#38bdf8',
     border: '#2563eb',
+    fontFamily: '"Trebuchet MS", sans-serif',
+    cabinetBg: 'linear-gradient(180deg, #172554 0%, #050814 100%)',
+    symbolTheme: 'stars',
     featured: true,
   },
   'Novomatic/Book of Ra': {
@@ -33,6 +39,9 @@ export const FEATURED_GAMES = {
     stageBg: 'radial-gradient(circle at 50% 20%, #92400e 0%, #451a03 45%, #0c0a09 100%)',
     accent: '#fbbf24',
     border: '#d97706',
+    fontFamily: '"Palatino Linotype", serif',
+    cabinetBg: 'linear-gradient(180deg, #451a03 0%, #0c0a09 100%)',
+    symbolTheme: 'egypt',
     featured: true,
   },
   "NetEnt/Gonzo's Quest": {
@@ -45,6 +54,9 @@ export const FEATURED_GAMES = {
     stageBg: 'radial-gradient(circle at 50% 20%, #065f46 0%, #064e3b 45%, #051310 100%)',
     accent: '#34d399',
     border: '#10b981',
+    fontFamily: '"Verdana", sans-serif',
+    cabinetBg: 'linear-gradient(180deg, #064e3b 0%, #051310 100%)',
+    symbolTheme: 'jungle',
     featured: true,
   },
   'Playtech/Great Blue': {
@@ -57,6 +69,9 @@ export const FEATURED_GAMES = {
     stageBg: 'radial-gradient(circle at 50% 20%, #0369a1 0%, #0c4a6e 45%, #040d1a 100%)',
     accent: '#38bdf8',
     border: '#0284c7',
+    fontFamily: '"Tahoma", sans-serif',
+    cabinetBg: 'linear-gradient(180deg, #0c4a6e 0%, #040d1a 100%)',
+    symbolTheme: 'ocean',
     featured: true,
   },
   "Play'n GO/Fire Joker": {
@@ -69,6 +84,9 @@ export const FEATURED_GAMES = {
     stageBg: 'radial-gradient(circle at 50% 20%, #991b1b 0%, #450a0a 45%, #0d0505 100%)',
     accent: '#fb923c',
     border: '#ef4444',
+    fontFamily: '"Impact", sans-serif',
+    cabinetBg: 'linear-gradient(180deg, #450a0a 0%, #0d0505 100%)',
+    symbolTheme: 'fire',
     featured: true,
   },
 }
