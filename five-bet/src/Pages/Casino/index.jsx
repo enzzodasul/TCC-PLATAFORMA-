@@ -64,7 +64,14 @@ const Casino = () => {
       .listGames('all', true)
       .then((data) => {
         if (!mounted) return
-        setGames(data?.list || [])
+        const goldenTigerEntry = {
+          name: 'Golden Tiger',
+          prov: 'FiveBet',
+          sx: 3,
+          sy: 3,
+          ln: 5,
+        }
+        setGames([goldenTigerEntry, ...(data?.list || [])])
         setError(null)
       })
       .catch((err) => {

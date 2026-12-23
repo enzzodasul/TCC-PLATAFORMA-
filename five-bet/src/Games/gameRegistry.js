@@ -1,4 +1,19 @@
 export const FEATURED_GAMES = {
+  'FiveBet/Golden Tiger': {
+    id: 'FiveBet/Golden Tiger',
+    slug: 'fivebet-golden-tiger',
+    name: 'Golden Tiger',
+    prov: 'FiveBet',
+    category: 'Originais',
+    tagline: 'Tigre da sorte 3x3 com multiplicador 10x em PixiJS',
+    stageBg: 'radial-gradient(circle at 50% 0%, #991b1b 0%, #450a0a 55%, #140404 100%)',
+    accent: '#fde047',
+    border: '#fbbf24',
+    fontFamily: '"Georgia", serif',
+    cabinetBg: 'linear-gradient(180deg, #7f1d1d 0%, #140404 100%)',
+    symbolTheme: 'tiger',
+    featured: true,
+  },
   'AGT/100 Jokers': {
     id: 'AGT/100 Jokers',
     slug: 'agt-100-jokers',
