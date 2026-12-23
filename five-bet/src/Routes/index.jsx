@@ -2,6 +2,7 @@ import { Switch, Route } from "react-router-dom";
 import Home from "../Pages/Home";
 import Dashboard from "../Pages/Dashboard";
 import Casino from "../Pages/Casino";
+import Admin from "../Pages/Admin";
 import Promotions from "../Pages/Promotions";
 import Sports from "../Pages/Sports";
 // import Affiliate from "../Components/Affiliate/index";
@@ -21,6 +22,9 @@ const Routes = () => {
       </Route>
       <Route path="/casino">
         <Casino />
+      </Route>
+      <Route path="/admin">
+        <Admin />
       </Route>
       <Route path="/promotions">
         <Promotions />
